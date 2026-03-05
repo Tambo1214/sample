@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#result{
+    font-size:40px;
+    margin:30px;
+    height:60px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#ffcc00;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#history{
+    margin-top:40px;
+    background:rgba(0,0,0,0.3);
+    padding:20px;
+    border-radius:10px;
+    max-width:400px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.rarity3{color:#cccccc;}
+.rarity4{color:#66ccff;}
+.rarity5{color:#cc66ff;}
+.rarity6{color:#ffd700;}
+
+.spin{
+    animation:spin 0.5s linear infinite;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg)}
+    100%{transform:rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 ガチャゲーム</h1>
+
+<div id="result">？？？</div>
+
+<button onclick="drawGacha()">ガチャを引く</button>
+
+<div id="history">
+<h3>履歴</h3>
+<ul id="historyList"></ul>
+</div>
+
+<script>
+
+const characters = [
+{ name:"スライム", rarity:3 },
+{ name:"ゴブリン", rarity:3 },
+{ name:"ナイト", rarity:4 },
+{ name:"魔法使い", rarity:4 },
+{ name:"ドラゴンナイト", rarity:5 },
+{ name:"大魔導士", rarity:5 },
+{ name:"伝説の勇者", rarity:6 }
+];
+
+function getRarity(){
+    const r = Math.random()*100;
+
+    if(r < 60) return 3;
+    if(r < 85) return 4;
+    if(r < 97) return 5;
+    return 6;
+}
+
+function drawGacha(){
+
+    const result = document.getElementById("result");
+    const history = document.getElementById("historyList");
+
+    result.className="spin";
+    result.textContent="ガチャ中...";
+
+    setTimeout(()=>{
+
+        const rarity = getRarity();
+
+        const pool = characters.filter(c=>c.rarity===rarity);
+        const char = pool[Math.floor(Math.random()*pool.length)];
+
+        result.className="rarity"+rarity;
+        result.textContent = "★"+rarity+" "+char.name;
+
+        const li=document.createElement("li");
+        li.textContent="★"+rarity+" "+char.name;
+        li.className="rarity"+rarity;
+
+        history.prepend(li);
+
+    },1500);
+}
+
+</script>
+
+</body>
+</html>
